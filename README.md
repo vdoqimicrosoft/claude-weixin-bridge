@@ -122,14 +122,37 @@ npm run dev:start    # 开发模式下启动
 
 ## 部署到 Ubuntu 服务器
 
-### 1. 安装 Node.js 22
+### 一键部署（推荐）
+
+上传项目后，执行 `deploy.sh` 即可自动完成安装、构建、启动：
+
+```bash
+cd /opt/claude-weixin-bridge
+bash deploy.sh
+```
+
+首次部署后需绑定微信：
+
+```bash
+npm run login
+```
+
+服务已配置开机自启，服务器重启后自动运行。
+
+---
+
+### 手动部署
+
+如果不使用一键脚本，可按以下步骤操作：
+
+1. **安装 Node.js 22**
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 
-### 2. 上传项目
+2. **上传项目**
 
 ```bash
 # 在本地打包（排除 node_modules）
@@ -140,7 +163,7 @@ scp claude-weixin-bridge.tar.gz user@server:/opt/
 ssh user@server "mkdir -p /opt/claude-weixin-bridge && cd /opt && tar xzf claude-weixin-bridge.tar.gz -C /opt/claude-weixin-bridge"
 ```
 
-### 3. 构建项目
+3. **构建项目**
 
 ```bash
 cd /opt/claude-weixin-bridge
@@ -148,16 +171,28 @@ npm install
 npm run build
 ```
 
-### 4. 安装 Claude Code CLI
-
-确保服务器上已安装并认证 Claude Code CLI：
+4. **安装 Claude Code CLI 并认证**
 
 ```bash
 npm install -g @anthropic-ai/claude-code
-claude auth login
 ```
 
-### 5. 绑定微信账号
+认证方式二选一：
+
+- **方式 A：浏览器登录**（需要 GUI）
+  ```bash
+  claude auth login
+  ```
+
+- **方式 B：API Key**（服务器推荐）
+  ```bash
+  export ANTHROPIC_API_KEY=sk-ant-xxx
+  ```
+  将 Key 写入环境变量即可，无需浏览器。
+
+> 需要有效的 Anthropic 订阅（Max / Pro / Team 均可）。
+
+5. **绑定微信账号**
 
 ```bash
 npm run login
@@ -165,7 +200,7 @@ npm run login
 
 在终端中扫描二维码完成绑定。多账号同样多次执行 `npm run login` 即可。
 
-### 6. 配置 systemd 服务
+6. **配置 systemd 服务**
 
 创建 `/etc/systemd/system/claude-weixin-bridge.service`：
 
