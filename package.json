@@ -1,0 +1,35 @@
+{
+  "name": "claude-weixin-bridge",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bridge WeChat iLink protocol to Claude API",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "cwb": "dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js start",
+    "login": "node dist/main.js login",
+    "setup": "node dist/main.js setup",
+    "dev": "tsx src/main.ts",
+    "dev:start": "tsx src/main.ts start",
+    "dev:login": "tsx src/main.ts login",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "qrcode-terminal": "0.12.0",
+    "silk-wasm": "^3.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
